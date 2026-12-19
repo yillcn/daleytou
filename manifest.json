@@ -1,0 +1,22 @@
+{
+  "name": "大乐透开奖助手",
+  "short_name": "大乐透助手",
+  "description": "近50期官方开奖记录、五组历史数据智能推荐、随机模拟选号与数据分析",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#142238",
+  "theme_color": "#142238",
+  "categories": ["utilities", "entertainment"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "五组选号", "short_name": "选号", "url": "./index.html#picks", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "数据分析", "short_name": "分析", "url": "./index.html#analysis", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
+  ]
+}

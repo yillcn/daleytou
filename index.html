@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="大乐透助手">
+  <meta name="theme-color" content="#142238">
+  <meta name="description" content="大乐透近50期官方开奖、五组历史数据智能推荐、随机模拟选号与数据分析">
+  <title>大乐透开奖助手</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-bar">
+      <div class="app-bar-inner">
+        <div class="brand-mark" aria-hidden="true"><i class="bm-blue"></i><i class="bm-red"></i></div>
+        <div class="brand-copy">
+          <div class="brand-title">大乐透开奖助手</div>
+          <div class="sync-line" aria-live="polite">
+            <span id="syncDot" class="sync-dot loading"></span>
+            <span id="syncText">正在同步官方数据…</span>
+            <span id="lastSyncText" class="last-sync"></span>
+          </div>
+        </div>
+        <button id="refreshBtn" class="refresh-btn" type="button" aria-label="刷新开奖" title="刷新开奖">
+          <svg id="refreshIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="mainContent">
+      <section class="view active" id="view-draws" data-view="draws" aria-label="开奖">
+        <section id="featured" class="card featured" aria-label="本期首选"></section>
+        <section id="quickStats" class="stat-grid" aria-label="50期速览"></section>
+        <section class="card history-card" aria-label="近50期开奖列表">
+          <div class="section-head">
+            <div>
+              <h2>近50期开奖</h2>
+              <p id="historySub" class="section-sub"></p>
+            </div>
+            <span id="historyCount" class="count-pill">共 50 期</span>
+          </div>
+          <div id="historyList" class="history-list"></div>
+        </section>
+        <p class="source-line">数据来源：中国体育彩票官方开奖接口 · 仅供数据展示与娱乐参考</p>
+      </section>
+
+      <section class="view" id="view-picks" data-view="picks" aria-label="五组选号">
+        <div class="view-heading">
+          <div class="eyebrow light">SMART PICKS</div>
+          <h1>五组选号</h1>
+          <p>同一套历史数据，不同统计侧重点。开奖更新后，智能推荐会自动重算。</p>
+        </div>
+        <section class="card picks-panel">
+          <div class="picks-controls">
+            <div>
+              <span class="controls-kicker">选号模式</span>
+              <div id="modeTitle" class="controls-title">历史数据驱动</div>
+            </div>
+            <label class="switch-wrap" for="smartToggle">
+              <span class="switch-label">智能推荐</span>
+              <input type="checkbox" id="smartToggle" class="switch-input" role="switch" aria-label="智能推荐开关">
+              <span class="switch-track" aria-hidden="true"><i class="switch-thumb"></i></span>
+            </label>
+          </div>
+          <p id="modeDesc" class="mode-desc"></p>
+          <div class="picks-actions">
+            <button id="actionBtn" class="btn btn-primary" type="button">重新演算</button>
+            <button id="copyFiveBtn" class="btn btn-secondary" type="button">复制五组</button>
+          </div>
+        </section>
+        <div id="picksList" class="picks-list" aria-live="polite"></div>
+        <div class="warn-banner"><b>仅供娱乐。</b>彩票是独立随机事件，历史频次、遗漏和模型评分不能提高中奖概率。单注一等奖理论概率约 1/21,425,712。</div>
+      </section>
+
+      <section class="view" id="view-analysis" data-view="analysis" aria-label="分析">
+        <div class="view-heading">
+          <div class="eyebrow light">DATA NOTES</div>
+          <h1>50期数据里的线索</h1>
+          <p>从官方开奖记录出发，看清热度、遗漏与号码形态。是描述统计，不是未来预测。</p>
+        </div>
+        <div id="analysisContent"></div>
+      </section>
+    </main>
+
+    <nav class="tabbar" aria-label="主导航">
+      <div class="tabbar-inner" role="tablist">
+        <button class="tab-btn active" type="button" data-view="draws" role="tab" aria-selected="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2.5 2.5 0 0 0 0 5v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2.5 2.5 0 0 0 0-5z"/><path d="M9 8.5v7M14.5 9v1M14.5 12v1M14.5 15v1"/></svg>
+          <span>开奖</span>
+        </button>
+        <button class="tab-btn" type="button" data-view="picks" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="8.5" cy="8.5" r=".9" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r=".9" fill="currentColor" stroke="none"/></svg>
+          <span>选号</span>
+        </button>
+        <button class="tab-btn" type="button" data-view="analysis" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20h17M6.5 20v-7M12 20V4.5M17.5 20V9.5"/></svg>
+          <span>分析</span>
+        </button>
+      </div>
+    </nav>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
